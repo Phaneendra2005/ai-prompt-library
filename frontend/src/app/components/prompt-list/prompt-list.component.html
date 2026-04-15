@@ -1,0 +1,23 @@
+<div class="flex-between" style="margin-bottom: 2rem;">
+  <h2>All Prompts</h2>
+  <a routerLink="/add-prompt" class="btn">Add New Prompt</a>
+</div>
+
+<div *ngIf="loading" style="text-align: center; padding: 2rem;">
+  Loading prompts...
+</div>
+
+<div *ngIf="!loading && prompts.length === 0" style="text-align: center; padding: 2rem; color: #94a3b8;">
+  No prompts found. Create your first one!
+</div>
+
+<div class="card" *ngFor="let prompt of prompts">
+  <div class="flex-between">
+    <h3 style="margin: 0;">{{ prompt.title }}</h3>
+    <span class="badge" [ngClass]="getBadgeColor(prompt.complexity)">
+      Complexity: {{ prompt.complexity }}/10
+    </span>
+  </div>
+  <p class="prompt-meta">Created: {{ prompt.created_at | date:'medium' }}</p>
+  <a [routerLink]="['/prompts', prompt.id]" class="btn btn-secondary">View Details</a>
+</div>
